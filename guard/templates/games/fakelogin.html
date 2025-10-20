@@ -1,0 +1,78 @@
+<!-- login.html -->
+{% extends "base.html"%}
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 4</title>
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+
+    
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        const guide = document.getElementById('guide')
+        const guideBtn = document.getElementById('guidebtn');
+        guideBtn.addEventListener('click',()=>{
+            guide.showModal();
+        })
+        
+        const ok = document.getElementById('ok');
+        ok.addEventListener('click',()=>{
+                guide.close();
+            })
+        const toNxtPart = document.getElementById('topart2')
+        toNxtPart.addEventListener('click',()=>{
+            var url ="{% url 'fix' %}"
+            window.location.href = url;
+
+        })
+
+        
+        
+
+
+    })
+    
+</script>
+<body>
+ 
+     <div>
+    <h2>Login</h2>
+    <Button id="guidebtn" style="float: right;">Guide</Button>
+    <form action="{% url 'fakelogin' %}" method="post">
+        {% csrf_token %}
+        <p>{{fakeform.as_p}}</p>
+        <p style="color: red;">{{error}} </p>
+        <p>
+            <input type="submit" value="Log In">
+        </p>
+        
+    </form> <br>
+    <hr>
+    <!--resulting outcome-->
+    <h3>Result</h3> 
+    {% if success %}
+    <p>
+        {{success}} <br>
+        <button id="topart2">Next</button>
+    </p>
+    {%endif%}
+</div>
+<dialog id="guide" class="modal">
+    <h3>Guidelines</h3>
+    <p>This is a fakelogin with a fake database. <br>Your goal is to successfully gain access into this Page.
+        <br> Use the concepts discussed in previous levels. <br> Once successfully logged in click the continue button.
+    </p>
+    <button id="ok">OK</button>
+</dialog>
+    {%endblock%}
+</body>
+</html>

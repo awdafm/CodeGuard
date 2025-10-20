@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{%block title%}{% endblock%}</title>
+        
+        <link href="{% static 'css/base.css' %}" rel="stylesheet">
+
+    </head>
+    <style>
+        .logo{
+            float: left !important;
+        }
+    </style>
+    <body>
+        <div id="header">
+            <span class="logo">CodeGuard</span>
+            {% if request.user.is_authenticated %}
+            <ul class="menu">
+                <li>
+                    <a href="{% url 'password_change'%}">Profile</a> 
+                </li>
+                {%if section != "dash"%}
+                <li >
+                    <a href="{% url 'dash' %}">My Dashboard</a>
+                </li> 
+                <li id="home">
+                    <a href="{% url 'home' %}">Home</a> 
+                </li>
+                {%endif%} 
+                
+                <li>
+                    <a href="{% url 'signout' %}">Signout</a> 
+                </li>
+            </ul>
+            {%endif%}
+
+        </div>
+        <div id="content">
+            {% block content%}
+            {% endblock%}
+           
+        </div>
+   
+           
+        {%include "footer.html"%}
+        
+    </body>
+   
+    <!--JQuery-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'js/quiz.js' %}"></script>
+    <script src="{% static 'js/level.js' %}"></script>
+    <script>
+          const homeUrl = "http://127.0.0.1:8000/guard/home/";
+          console.log(homeUrl)
+
+        // Get the current URL of the page
+          const currentUrl = window.location.href;
+          console.log(currentUrl)
+
+         // Get the element with ID 'home'
+        const homeElement = document.getElementById('home');
+
+         // Check if the current URL matches the home page URL
+         if (currentUrl.startsWith(homeUrl)) {
+         // If it's the home page, set the display of the element to 'none'
+              homeElement.style.display = 'none';
+        }
+    </script>
+    
+</html>

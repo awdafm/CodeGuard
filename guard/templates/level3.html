@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%block title%} {{obj.name}} {%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        const contBtn = document.getElementById('continue');
+        const startBtn = document.getElementById('startquiz')
+       
+      //to start the quiz
+      startBtn.addEventListener('click', function(){
+        var url ="{% url 'quizview' pk=1 %}"
+        window.location.href = url;
+      })
+
+    })
+</script>
+<body>
+    <div>
+        <h2>{{obj.name}}</h2> 
+        <hr>
+        <p>Topic: {{obj.topic}}</p>
+        <hr>
+        <p>No.of questions : {{obj.number_of_questions}}</p>
+        <hr>
+        <p>Passing marks: {{obj.score_to_pass}}</p>
+        <hr>
+        <p>Difficulty: {{obj.difficulty}}</p>
+        <hr>
+        <p>Time: {{obj.time}} min/s</p>
+    </div>
+       <button id="startquiz">Start</button>
+ 
+       
+</body>
+{%endblock%}
+</html>

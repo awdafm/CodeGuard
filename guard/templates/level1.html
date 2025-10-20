@@ -1,0 +1,224 @@
+{%extends "base.html"%}
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}Level 1{%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+    h1{
+        text-align: center !important;
+    }
+    .card-container{
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: hidden; /* disable horizontal scrolling */
+        scrollbar-width: none;
+        width: 100%;
+    }
+   
+
+.card {
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 98%; /* Adjust width as needed */
+    height: 50%;
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    display: flex;
+}
+
+
+img {
+    margin-right: 10px; /* Adjust margin as needed */
+    height: fit-content;
+    width: 40%;
+    height: 400px
+    
+}
+
+.card-content {
+    flex-grow: 1;
+    
+
+}
+
+h3 {
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 0;
+}
+#prevBtn,
+#nextBtn {
+    margin-top: 10px;
+}
+#nextBtn{
+    float: right;
+}
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #f0f0f0;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background-color: #4caf50;
+}
+</style>
+<body>
+    
+    <h1>Level 1: Introduction to SQLi</h1>
+    <div class="card-container">
+        <div class="card">
+            
+            <img src="{%static 'materials/sqli.png'%}"  alt="dummy image" >
+            <div class="card-content">
+                <h3>What is SQL Injection (SQLi)?</h3>
+                <p><li>SQL injection (SQLi) is a web security vulnerability that allows an attacker to interfere with the queries that an application makes to its database.</li><br>
+                    <li>This can allow an attacker to view data that they are not normally able to retrieve such as the data that belongs to other users, or any other data that the application can access.</li> <br>
+                   <li>In many cases, an attacker can modify or delete this data, causing persistent changes to the application's content or behavior.</li><br>
+                   <li>An attacker can even escalate a SQL injection attack to compromise the underlying server or other back-end infrastructure. It can also enable them to perform denial-of-service attacks.</li>
+                   </p>
+            
+            </div>
+        </div>
+        <div class="card">
+            
+            <img src="{%static 'materials/sqli.png'%}" alt="dummy image" >
+            <div class="card-content">
+                <h3>Impact Of SQLi:</h3>
+                <p>A successful SQL injection attack can result in unauthorized access to sensitive data, such as: <br>
+                   <li>Passwords.</li>
+                   <li>Credit card details.</li>
+                   <li>Personal user information.</li> <br>
+                    These can be later used for various crimes such as identity/money theft, fraud etc.
+                    </p>
+                
+           
+            </div>
+        </div>
+        <div class="card">
+            
+            <img src="{%static 'materials/hack.png'%}" alt="dummy image" >
+            <div class="card-content">
+                <h3>Impact Of SQLi:</h3>
+                <p>SQL injection attacks have been used in many high-profile data breaches over the years. These have caused reputational damage and regulatory fines. Add some interesting stories of sql injection attacks.
+                    <br>
+                    <li><a href="https://www.wired.com/2010/03/heartland-sentencing/">7-Eleven breach</a>—a team of attackers used SQL injection to penetrate corporate systems at several companies, primarily the 7-Eleven retail chain, stealing 130 million credit card numbers.</li> <br>
+                    <li><a href="https://www.bbc.com/news/technology-12380987">HBGary breach</a>—hackers related to the Anonymous activist group used SQL Injection to take down the IT security company's website. The attack was a response to HBGary CEO publicizing that he had names of Anonymous organization members.</li> <br>
+                    <li><a href="https://www.securityweek.com/activist-group-targets-istanbul-admin-portal-claims-have-erased-debts/">Turkish government</a>—another APT group, RedHack collective, used SQL injection to breach the Turkish government website and erase debt to government agencies.</li>
+                </p>
+                
+           
+            </div>
+        </div>
+        <div class="card">
+          
+            <img src="{%static 'materials/clap.png'%}" alt="dummy image" >
+            <div class="card-content">
+                <h3>Yayyyy!! You completed this stage</h3>
+                <p>click this to continue to next stage</p><button id="continue">continue</button>
+            </div>
+            </div>
+        
+</div>
+<br>
+<div class="progress-bar">
+    <div class="progress" id="progressBar" ></div>
+</div>
+<button id="prevBtn">Previous</button>
+<button id="nextBtn">Next</button>
+    
+
+    
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+    const cards = document.querySelectorAll('.card');
+    const cardContainer = document.querySelector('.card-container');
+    const containerWidth = cardContainer.clientWidth;
+
+    // Initial progress value
+    let progress = 0;
+    const progressIncrement = 100 / (cards.length-1);
+    let currentCardIndex = 0;
+
+
+     // Function to update progress bar
+     function updateProgressBar() {
+        progressBar.style.width = progress + '%';
+    }
+    
+ // Function to scroll to the current card
+ function scrollToCurrentCard() {
+            const scrollAmount = cards[currentCardIndex].offsetWidth + parseInt(getComputedStyle(cards[currentCardIndex]).marginRight);
+            cardContainer.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+        function scrollToPreviousCard() {
+            const scrollAmount = cards[currentCardIndex].offsetWidth + parseInt(getComputedStyle(cards[currentCardIndex]).marginRight);
+            cardContainer.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        nextBtn.addEventListener('click', function () {
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                scrollToCurrentCard();
+                if (progress < 100) {
+                    progress += progressIncrement;
+                    updateProgressBar();
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', function () {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                scrollToPreviousCard();
+                if (progress > 0) {
+                    progress -= progressIncrement;
+                    updateProgressBar();
+                }
+            }
+        });
+
+
+const contBtn = document.getElementById('continue');
+var level = getStoredLevel()
+contBtn.addEventListener('click',function(){
+    if(level < 2){
+        setStoredLevel(2);
+    }
+    
+    var url ="{% url 'home' %}"
+    window.location.href = url;
+    
+})
+});
+</script>
+
+{%endblock%}
+
+</html>

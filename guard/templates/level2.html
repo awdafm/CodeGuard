@@ -1,0 +1,202 @@
+{%extends "base.html"%}
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}Level 1{%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+    h1{
+        text-align: center !important;
+    }
+    .card-container{
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: hidden; /* disable horizontal scrolling */
+        scrollbar-width: none;
+        width: 100%;
+    }
+   
+
+.card {
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 98%; /* Adjust width as needed */
+    height: 50%;
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    display: flex;
+}
+
+
+img {
+    margin-right: 10px; /* Adjust margin as needed */
+    height: fit-content;
+    width: 40%;
+    
+}
+
+.card-content {
+    flex-grow: 1;
+    
+
+}
+
+h3 {
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 0;
+}
+#prevBtn,
+#nextBtn {
+    margin-top: 10px;
+}
+#nextBtn{
+    float: right;
+}
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #f0f0f0;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background-color: #4caf50;
+}
+</style>
+<body>
+    
+    <h1>Level 2: More into SQLi </h1>
+    <div class="card-container">
+        <div class="card">
+            
+            <div class="card-content">
+                <video width="100%"  controls>
+                    <source src="{% static 'materials/What is SQL injection_ - Web Security Academy.mp4' %}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            
+            </div>
+        </div>
+        <div class="card">
+            
+            <div class="card-content">
+                <video width="100%" controls>
+                    <source src="{% static 'materials/SQL Injections are scary!! (hacking tutorial for beginners).mp4' %}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            
+            </div>
+        </div>
+       
+      
+        <div class="card" height="3000px !important">
+          
+            <img src="{%static 'materials/clap.png'%}" alt="dummy image" >
+            <div class="card-content" style="height: 549px !important;">
+                <h3>Yayyyy!! You completed this stage</h3>
+                <p>click this to continue to next stage</p><button id="continue">continue</button>
+            </div>
+            </div>
+        
+</div>
+<br>
+<div class="progress-bar">
+    <div class="progress" id="progressBar" ></div>
+</div>
+<button id="prevBtn">Previous</button>
+<button id="nextBtn">Next</button>
+    
+
+    
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+    const cards = document.querySelectorAll('.card');
+    const cardContainer = document.querySelector('.card-container');
+    const containerWidth = cardContainer.clientWidth;
+
+    // Initial progress value
+    let progress = 0;
+    const progressIncrement = 100 / (cards.length-1);
+    let currentCardIndex = 0;
+
+
+     // Function to update progress bar
+     function updateProgressBar() {
+        progressBar.style.width = progress + '%';
+    }
+    
+ // Function to scroll to the current card
+ function scrollToCurrentCard() {
+            const scrollAmount = cards[currentCardIndex].offsetWidth + parseInt(getComputedStyle(cards[currentCardIndex]).marginRight);
+            cardContainer.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+        function scrollToPreviousCard() {
+            const scrollAmount = cards[currentCardIndex].offsetWidth + parseInt(getComputedStyle(cards[currentCardIndex]).marginRight);
+            cardContainer.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        nextBtn.addEventListener('click', function () {
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                scrollToCurrentCard();
+                if (progress < 100) {
+                    progress += progressIncrement;
+                    updateProgressBar();
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', function () {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                scrollToPreviousCard();
+                if (progress > 0) {
+                    progress -= progressIncrement;
+                    updateProgressBar();
+                }
+            }
+        });
+
+
+const contBtn = document.getElementById('continue');
+var level = getStoredLevel()
+contBtn.addEventListener('click',function(){
+    if(level < 3){
+        setStoredLevel(3);
+    }
+    
+    var url ="{% url 'home' %}"
+    window.location.href = url;
+    
+})
+});
+</script>
+
+{%endblock%}
+
+</html>

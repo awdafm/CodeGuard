@@ -1,0 +1,78 @@
+{% extends "base.html"%}
+{% load static %}
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%block title%}Fixer{%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+</style>
+<script>
+    document,addEventListener('DOMContentLoaded',()=>{
+        const guide = document.getElementById('guide')
+        const guideBtn = document.getElementById('guidebtn');
+        guideBtn.addEventListener('click',()=>{
+            guide.showModal();
+        })
+        
+        const ok = document.getElementById('ok');
+        ok.addEventListener('click',()=>{
+                guide.close();
+            })
+        const contBtn = document.getElementById('continue');
+        var level = getStoredLevel()
+        contBtn.addEventListener('click',function(){
+             if (level < 5){
+           setStoredLevel(5);
+         }
+    
+           var url ="{% url 'home' %}"
+         window.location.href = url;
+    
+     })
+    
+
+    })
+</script>
+<body>
+    <h2>Login</h2>
+    <Button id="guidebtn" style="float: right;">Guide</Button>
+    <form action="{% url 'fix' %}" method="post">
+        {% csrf_token %}
+        <p>{{fakeform.as_p}}</p>
+        <p style="color: red;">{{error}} </p>
+        {%if prediction != 'Non-Vulnerable'%}
+        <p>Please enter the rectified query here.</p>
+        {%endif%}
+        <p>{{fixform.as_p}}</p>
+        <p>
+            <input type="submit" value="Log In">
+        </p>
+        
+    </form> <br>
+    <hr>
+    <!--resulting outcome-->
+    <h3>Result Page</h3> 
+    {% if prediction == 'Non-Vulnerable'%}
+    <p>Congratulations!! you fixed it !</p>
+    <button id="continue">Continue</button>
+    {%endif%}
+    </form>
+    <dialog id="guide" class="modal">
+        <h3>Guidelines</h3>
+        <p>You have to fix the sql query here. <li>Use the same username and password you used to attack the page.</li>  <br> <li>The table name is guard_fakeuser. </li> <br>
+            <li>username and password are the fields.</li>
+            <br><li>Enter the modified query without parameterised input.</li>  <br> If successfully fixed, it will display <br> invalid username or password and the continue button in result page. <br> All the best.
+        </p>
+        <button id="ok">OK</button>
+    </dialog>
+</body>
+{%endblock%}
+</html>

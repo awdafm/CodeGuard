@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%block title%}Document{%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+    .label-right{
+        float: none;
+        display: inline;
+    }
+    /* CSS to style radio buttons container */
+.radio-container {
+    /* Ensure contents are aligned left */
+    text-align: left;
+}
+/* CSS to style radio buttons */
+.ans {
+    /* Display radio buttons inline */
+    display: inline-block;
+}
+/* CSS to style labels */
+label {
+    /* Display labels inline */
+    display: inline-block;
+    /* Adjust margin to create space between radio buttons and labels */
+    margin-left: 10px; /* Adjust as needed */
+}
+/*the ones to be added in base.css*/
+.not-visible{
+    display: none;
+}
+.bg-danger{
+    background-color: rgb(196, 2, 2);
+}
+.bg-success{
+    background-color: green;
+}
+.text-light{
+    font-weight: light;
+}
+.container{
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.abtn{
+    color: white;
+    border-radius: 5px;
+    padding: 3px;
+}
+.text-right{
+    float: right;
+}
+
+
+</style>
+<script>
+     document.addEventListener('DOMContentLoaded', function(){
+        const contBtn = document.getElementById('continue');
+       //to continue to next level
+     var level = getStoredLevel()
+        contBtn.addEventListener('click',function(){
+            if(level < 4){
+                setStoredLevel(4);
+            }
+            var url ="{% url 'home' %}"
+            window.location.href = url;
+    
+      });
+    
+
+    })
+     
+</script>
+<body>
+    <div class="row">
+        <h2 id="heading">{{obj.topic}}</h2>
+        <div class="col text-right" id="timer-box"></div>
+        <p>Score to pass: {{obj.score_to_pass}}%</p>
+        
+        <div class="col"></div>
+       
+        
+    </div>
+    
+    
+    <form id="quiz-form" class="mt-3 mb-3">
+        {% csrf_token %}
+        <div id="quiz-box"></div>
+        <br>
+        <button type="submit" class="btn">Submit</button>
+    </form>
+    <div id="score-box"></div>
+    <div id="result-box">
+    
+    </div>
+<button id="continue" class="not-visible">Continue</button>
+     
+</body>
+{%endblock%}
+</html>

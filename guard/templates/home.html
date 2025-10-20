@@ -1,0 +1,240 @@
+{%extends "base.html" %}
+{%load static%}
+{%block title%}HOME{%endblock%}
+
+{%block content%}
+    <style>
+        .level-container {
+            /* width: fit-content; */
+            /* height: 1000px; */
+            margin-top: 90px;
+            display: flex;
+            overflow-x: auto; /* Enable horizontal scrolling */
+            white-space: nowrap; /* Prevent items from wrapping */
+            scrollbar-width: none;
+            
+        }
+
+        .level {
+            height: 100px; 
+            width: 200px; 
+            color: white;
+            background-color: black;
+            padding: 10px;
+            margin: 10px; /* Add margin for spacing between cards */
+            border-radius: 10px; /* Rounded corners for card-like appearance */
+            display: inline-block; /* Display cards inline */
+            flex-shrink: 0; /* Prevent items from shrinking */
+            
+        }
+        img{
+            width: 50px;
+            height: 35px;
+            opacity: 0.5;
+            margin-top: 0;
+        }
+        h3{
+            margin-top: 10px;
+        }
+        /* Define CSS for pop-up message */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+        }
+        .dimmed{
+            opacity: 0.5;
+        }
+        .modal-footer{
+            text-align: right;
+        }
+        #points{
+            font-weight: bold;
+            float: right
+        }
+    </style>
+    
+
+<body>
+    <p id ="points">Points:  </p>
+    <div class="level-container">
+        <div class="level" id="level1">
+            Level 1
+        </div>
+        <div class="level dimmed" id="level2">
+            Level 2
+            
+        </div>
+        <div class="level dimmed" id="level3">
+            Level 3
+        </div>
+        <div class="level dimmed" id="level4">
+            Level 4
+        </div>
+        <div class="level dimmed" id="level5">
+            Level 5
+        </div>
+        
+    </div>
+    <dialog id="modal" class="modal">
+        <h3>Welcome to codeguard</h3>
+        <p>Before we start our journey <br>
+            let's test your pre-existing knowledge <br>
+            so that you dont have to sit through those <br>
+            classes again.
+        </p>
+        <a id="test" href="{% url 'predict' %}">TEST</a>
+    </dialog>
+    <dialog id="result" class="modal">
+       <h3>prediction: {{prediction}} </h3>
+       {% if prediction == "Non-Vulnerable" %}
+       <p>Your code seems secure, you can skip <br>the first 2 levels and start with the quiz</p>
+       {%endif%}
+        {% if prediction == "Vulnerable" %}
+        <p>"Code snippet is vulnerable to SQL injection. Here are the vulnerabilities found:"</p>
+         {% if concat > 0 %}
+         Type : String Concatenation <br>
+         Number of occurrences: {{concat}} <br>
+         description: User input is directly concatenated into the SQL query <br> making it vulnerable to SQL injection. <br><br>
+         {%endif%}
+         {% if format > 0 %}
+         Type : String Formatting <br>
+         Number of occurrences: {{format}} <br>
+         description: String formatting placeholders are often used for dynamic values.<br> 
+         If not properly sanitized, they can lead to SQL injection vulnerabilities. <br>
+         {%endif%}
+        {%endif%}
+  
+        <button id="ok">OK</button>
+    </dialog>
+     
+ 
+    
+     
+</body>
+
+<script>
+    const closeModal = document.querySelector('#test')
+    const queryParams = new URLSearchParams(window.location.search);
+    if (queryParams.has('openDialog')) {
+    const openDialog = queryParams.get('openDialog');
+    if (openDialog === 'true') {
+        // Open the dialog if the query parameter value is 'true'
+        const modal = document.getElementById('modal');
+        modal.showModal();
+    }
+}
+    closeModal.addEventListener('click',()=>{
+        modal.close();
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+            const resultDialog = document.getElementById('result');
+            const startQuiz = document.getElementById('startquiz');
+            const level1 = document.getElementById('level1');
+            const level2 = document.getElementById('level2');
+            const level3 = document.getElementById('level3');
+            const level4 = document.getElementById('level4');
+            const level5 = document.getElementById('level5');
+            const points = document.getElementById('points');
+            var level = getStoredLevel()
+            points.innerHTML += (level-1)*3; 
+            //code to display the resultDialog
+            const i = "{{prediction}}";
+            //if prediction is received
+            if (i != ''){
+                //showModal() is used to show 
+                  resultDialog.showModal();
+            } 
+            //ok button closes the modal
+            const ok = document.getElementById('ok');
+            ok.addEventListener('click',()=>{
+                if (i == 'Vulnerable' ){
+                setStoredLevel(1)
+            }
+            //if non-vulnerable, the user can start from level 3(quiz)
+            if(i =='Non-Vulnerable'){
+                setStoredLevel(3)
+                level2.classList.remove('dimmed')
+                level3.classList.remove('dimmed')
+            }
+                resultDialog.close();
+            })
+            //if i is vulnerable all the levels except 1 is locked
+            
+
+            if(level >= 2){
+                level2.classList.remove('dimmed')
+            }
+            if(level >=3){
+                level3.classList.remove('dimmed')
+            }
+            if(level >=4){
+                level4.classList.remove('dimmed')
+            }
+            if(level >=5){
+                level5.classList.remove('dimmed')
+            }
+            console.log(level)
+
+
+            
+            level1.addEventListener('click',()=>{
+                var url ="{% url 'level_view' level='level1' %}"
+                window.location.href = url;
+
+            });
+           
+            level2.addEventListener('click',()=>{
+                if(level >=2){
+                var url ="{% url 'level_view' level='level2' %}"
+                window.location.href = url;
+                }
+                else{
+                    console.log("sorry this level is locked")
+                }
+
+            });
+            level3.addEventListener('click',()=>{
+                
+                if(level >= 3){
+                    var url ="{% url 'level_view' level='level3' %}"
+                    window.location.href = url;
+                }
+                else{
+                    console.log("sorry this level is locked")
+                }
+
+            });
+
+            level4.addEventListener('click',()=>{
+                if(level >= 4){
+                var url ="{% url 'fakelogin' %}"
+                window.location.href = url;
+                }
+                else{
+                    console.log("sorry this level is locked")
+                }
+
+            });
+
+            level5.addEventListener('click',()=>{
+                if(level >= 5){
+                var url ="{% url 'level_view' level='level5' %}"
+                window.location.href = url;
+                }
+                else{
+                    console.log("sorry this level is locked")
+                }
+
+            });
+           
+        });
+
+</script>
+{%endblock%}

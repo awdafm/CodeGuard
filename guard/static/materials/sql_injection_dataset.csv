@@ -1,0 +1,281 @@
+code,label
+"query = ""UPDATE users SET role = %s WHERE id = %s""  ;cursor.execute(query, (new_role, user_id))",non vulnerable
+"sql = \""SELECT * FROM users WHERE username = %s AND password = %s\"";cursor.execute(sql, (username, password))",non vulnerable
+"sql = \""SELECT * FROM products WHERE name LIKE %s\"";cursor.execute(sql, ('%' + request.POST['search'] + '%',))",non vulnerable
+"sql =\""DELETE FROM comments WHERE post_id = %s AND user_id = %s\"";cursor.execute(sql, (post_id, request.POST['user_id']))",non vulnerable
+"sql = \""UPDATE users SET balance = balance - %s WHERE username = %s\"";cursor.execute(sql, (amount, username))",non vulnerable
+"sql = \""SELECT * FROM orders WHERE customer_id = %s AND status = 'pending\'"";cursor.execute(sql, (request.POST['customer_id'],))",non vulnerable
+"query = \""SELECT * FROM files WHERE filename LIKE %s\"";cursor.execute(query, ('%' + filename + '%',))",non vulnerable
+"query = \""INSERT INTO data (input) VALUES (%s)\"";cursor.execute(query, (input_data,))",non vulnerable
+"query = \""INSERT INTO feedback (user_id, comment) VALUES (%s, %s)\"";cursor.execute(query, (user_id, feedback))",non vulnerable
+"query = \""SELECT * FROM products WHERE name = %s\"";cursor.execute(query, (product_name,))",non vulnerable
+" query =\""SELECT * FROM products WHERE id = %s\""; cursor.execute(query, (product_id,))",non vulnerable
+"query = \""SELECT * FROM users WHERE username = %s AND password = %s\""; cursor.execute(query, (username, password))",non vulnerable
+"cursor.execute(\""SELECT * FROM users WHERE username=? AND password=?\"", (username, password));user = cursor.fetchone()",non vulnerable
+"cursor.execute(\""SELECT * FROM users WHERE username=%s AND password=%s\"", (username, password))",non vulnerable
+"cursor.execute(\""DELETE FROM users WHERE id=%s\"", (user_input,))",non vulnerable
+"cursor.execute(f\""SELECT * FROM users WHERE id={user_id}\"")",non vulnerable
+"cursor.execute(\""INSERT INTO users (username, password) VALUES (%s, %s)\"", (username, password))",non vulnerable
+" cursor.execute(\""SELECT * FROM products WHERE category=%s\"", (user_input,))",non vulnerable
+"import sqlite3
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=? AND password=?""
+cursor.execute(query, (username, password))",non vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=%s AND password=%s""
+cursor.execute(query, (username, password))",non vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=:username AND password=:password""
+results = session.execute(query, {'username': username, 'password': password})",non vulnerable
+"username = request.POST['username']
+password = request.POST['password']
+query = ""SELECT * FROM users WHERE username=%s AND password=%s""
+results = User.objects.raw(query, [username, password])",non vulnerable
+"from sqlalchemy.sql import text
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = text(""SELECT * FROM users WHERE username=:username AND password=:password"")
+results = session.execute(query, {'username': username, 'password': password})",non vulnerable
+"from sqlalchemy import String, Integer
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=:username AND password=:password""
+results = session.execute(query, {'username': (username, String), 'password': (password, String)})",non vulnerable
+"import pyodbc
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=? AND password=?""
+cursor.execute(query, (username, password))",non vulnerable
+"import psycopg2
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=%s AND password=%s""
+cursor.execute(query, (username, password))",non vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=:username AND password=:password""
+results = session.execute(query, {'username': username, 'password': password})",non vulnerable
+"import mysql.connector
+username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username=%s AND password=%s""
+cursor.execute(query, (username, password))",non vulnerable
+"import sqlparse
+# Define the query with user input
+user_input = ""user1' --""
+query = f""SELECT * FROM users WHERE name = '{user_input}'""
+# Sanitize the query using sqlparse
+sanitized_query = sqlparse.format(query, reindent=True, keyword_case='upper')
+# Execute the sanitized query
+# (assuming a connection and cursor have been defined)
+cur.execute(sanitized_query)",non vulnerable
+"import sqlalchemy
+# Define the User class
+Base = declarative_base()
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    password = Column(String)
+# Create an engine and a session
+engine = create_engine('sqlite:///example.db')
+Session = sessionmaker(bind=engine)
+session = Session()
+# Query for a user
+user = session.query(User).filter_by(name='user1', password='password1').first()
+# Close the session
+session.close()",non vulnerable
+"import psycopg2
+from psycopg2.sql import SQL, Identifier, Literal
+# Connect to the database
+conn = psycopg2.connect(database=""example"", user=""postgres"", password=""password"")
+# Define the query with placeholders for parameters
+query = SQL(""SELECT * FROM {} WHERE name = {} AND password = {}"")
+# Define the parameters
+params = (Identifier('users'), Literal('user1'), Literal('password1'))
+# Execute the query with the parameters
+cur = conn.cursor()
+cur.execute(query, params)
+# Fetch all the results
+results = cur.fetchall()
+# Close the cursor and connection
+cur.close()
+conn.close()",non vulnerable
+"import sqlalchemy
+from sqlalchemy_utils import PasswordType
+# Define the User class
+Base = declarative_base()
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    password = Column(PasswordType(schemes=['bcrypt']))
+# Create an engine and a session
+engine = create_engine('sqlite:///example.db')
+Session = sessionmaker(bind=engine)
+session = Session()
+# Create a new user
+user = User(name='user1', password='password1')
+session.add(user)
+session.commit()
+# Query for a user
+user = session.query(User).filter_by(name='user1').first()
+# Check if the password is correct
+if user.password == 'password1':
+    print(""Password is correct"")
+# Close the session
+session.close()",non vulnerable
+"from pydantic import BaseModel
+# Define the User model
+class User(BaseModel):
+    name: str
+    password: str
+# Sanitize user input
+user_input = User(name=""user1' --"", password=""password1"")
+# Build the query with the sanitized input
+query = f""SELECT * FROM users WHERE name = '{user_input.name}' AND password = '{user_input.password}'""
+# Execute the query
+# (assuming a connection and cursor have been defined)
+cur.execute(query)",non vulnerable
+"from prepared_sql import PreparedSQL
+# Define the query with placeholders for parameters
+query = PreparedSQL(""SELECT * FROM users WHERE name = %(name)s AND password = %(password)s"")
+# Define the parameters
+params = {'name': 'user1', 'password': 'password1'}
+# Execute the query with the parameters
+# (assuming a connection and cursor have been defined)
+cur.execute(query, params)",non vulnerable
+"from sqlobject import SQLObject, StringCol
+# Define the User class
+class User(SQLObject):
+    __tablename__ = 'users'
+    name = StringCol()
+    password = StringCol()
+# Query for a user
+user = User.selectBy(name='user1', password='password1').first()",non vulnerable
+"from peewee import SqliteDatabase, Model, CharField
+# Define the database connection
+db = SqliteDatabase('example.db')
+# Define the User model
+class User(Model):
+    name = CharField()
+    password = CharField()
+    class Meta:
+        database = db
+# Query for a user
+user = User.select().where(User.name == 'user1', User.password == 'password1').first()
+# Sync the database schema
+db.create_tables([User])",non vulnerable
+"from tinydb import TinyDB, Query
+# Define the database connection
+db = TinyDB('example.db')
+# Define the User model
+User = Query()
+# Insert a user
+db.insert({'name': 'user1', 'password': 'password1'})
+# Query for a user
+user = db.search(User.name == 'user1' and User.password == 'password1').first()",non vulnerable
+"query = \""UPDATE users SET role = '%s' WHERE id = %s\"" % (new_role, user_id)",vulnerable
+"sql = \""SELECT * FROM users WHERE username = '\"" + 'username' +\ ""' AND password = '\"" + 'password' + \""'\""; cursor.execute(sql)",vulnerable
+"sql = \""SELECT * FROM products WHERE name LIKE '%\"" + request.POST['search'] + \""%'\""; cursor.execute(sql)""",vulnerable
+"sql = \""DELETE FROM comments WHERE post_id = \"" + str(post_id) + \"" AND user_id = \"" + str(request.POST['user_id']) + \""\""; cursor.execute(sql)",vulnerable
+"sql = \""UPDATE users SET balance = balance - \"" + str(amount) + \"" WHERE username = '"" +'username' + ""'\""; cursor.execute(sql)",vulnerable
+"sql = \""SELECT * FROM orders WHERE customer_id = \"" + str(request.POST['customer_id']) + \"" AND status = 'pending'\""; cursor.execute(sql)",vulnerable
+"query = \""SELECT * FROM files WHERE filename LIKE '%%%s%%'\"" % filename",vulnerable
+"query = \""SELECT * FROM products WHERE name = '%s'\"" % product_name",vulnerable
+"query = \""INSERT INTO data (input) VALUES ('%s')\"" % input_data",vulnerable
+"query = \""INSERT INTO feedback (user_id, comment) VALUES (%s, '%s')\"" % (user_id, feedback)",vulnerable
+"query = \""SELECT * FROM products WHERE id = %s\"" % product_id",vulnerable
+"query =\ ""SELECT * FROM users WHERE username = '%s' AND password = '%s'\"" % (username, password)",vulnerable
+"query = \""SELECT * FROM users WHERE username='\"" + username + \""' AND password='\"" + password + \""'\"";cursor.execute(query)",vulnerable
+"username = input(""Enter username: "");password = input(""Enter password: "");query = ""SELECT * FROM users WHERE username='"" + username + ""' AND password='"" + password + ""'""",vulnerable
+"user_input = input(""Enter search query: "");query = ""SELECT * FROM products WHERE name='"" + user_input + ""'""",vulnerable
+"query = \""DELETE FROM users WHERE id=\"" + user_input",vulnerable
+"query = f\""SELECT * FROM users WHERE id={user_id}\""",vulnerable
+"query = \""DELETE FROM products WHERE id={}\"".format(product_id)",vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username='"" + username + ""' AND password='"" + password + ""'""
+cursor.execute(query)",vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username='%s' AND password='%s'"" % (username, password)
+cursor.execute(query)",vulnerable
+"username = request.args.get('username')
+password = request.args.get('password')
+query = f""SELECT * FROM users WHERE username='{username}' AND password='{password}'""
+cursor.execute(query)",vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = f""SELECT * FROM users WHERE username='{username}' AND password='{password}'""
+cursor.execute(query)",vulnerable
+"user_id = input(""Enter user ID: "")
+query = ""SELECT * FROM users WHERE id="" + user_id
+cursor.execute(query)",vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""SELECT * FROM users WHERE username='"" + username + ""' AND password='"" + password + ""'""
+results = session.execute(query)",vulnerable
+"user_id = input(""Enter user ID: "")
+query = ""SELECT * FROM users WHERE id="" + user_id
+cursor.execute(query)",vulnerable
+"active = input(""Enter active status (True/False): "")
+query = ""SELECT * FROM users WHERE active="" + active
+cursor.execute(query)",vulnerable
+"user_ids = input(""Enter user IDs (comma-separated): "")
+query = ""SELECT * FROM users WHERE id IN ("" + user_ids + "")""
+cursor.execute(query)",vulnerable
+"role = input(""Enter user role: "")
+query = ""SELECT * FROM users WHERE role='"" + role + ""'""
+cursor.execute(query)",vulnerable
+"search_term = input(""Enter search term: "")
+query = ""SELECT * FROM products WHERE name LIKE '%"" + search_term + ""%'""
+cursor.execute(query)",vulnerable
+"column = input(""Enter column name: "")
+query = ""SELECT * FROM products ORDER BY "" + column
+cursor.execute(query)",vulnerable
+"column = input(""Enter column name: "")
+query = ""SELECT * FROM products GROUP BY "" + column
+cursor.execute(query)",vulnerable
+"column = input(""Enter column name: "")
+query = ""SELECT * FROM products HAVING "" + column + "" > 10""
+cursor.execute(query)",vulnerable
+"category_id = input(""Enter category ID: "")
+query = ""SELECT * FROM products WHERE category_id="" + category_id + "" UNION SELECT * FROM products WHERE 1=1""
+cursor.execute(query)",vulnerable
+"username = input(""Enter username: "")
+password = input(""Enter password: "")
+query = ""INSERT INTO users (username, password) VALUES ('"" + username + ""', '"" + password + ""')""
+cursor.execute(query)",vulnerable
+"user_id = input(""Enter user ID to delete: "")
+query = ""DELETE FROM users WHERE id="" + user_id
+cursor.execute(query)",vulnerable
+"user_id = input(""Enter user ID to update: "")
+new_role = input(""Enter new role: "")
+query = ""UPDATE users SET role='"" + new_role + ""' WHERE id="" + user_id
+cursor.execute(query)",vulnerable
+"table_name = input(""Enter table name to drop: "")
+query = ""DROP TABLE "" + table_name
+cursor.execute(query)",vulnerable
+"import sqlite3
+# Connect to the database
+conn = sqlite3.connect('example.db')
+# Create a cursor object
+cur = conn.cursor()
+# Get user input
+user_input = input(""Enter your username: "")
+password_input = input(""Enter your password: "")
+# Define the query with user input
+query = f""SELECT * FROM users WHERE name = '{user_input}' AND password = '{password_input}'""
+# Execute the query
+cur.execute(query)
+# Fetch all the results
+results = cur.fetchall()
+# Print the results
+print(results)
+# Close the cursor and connection
+cur.close()
+conn.close()",vulnerable

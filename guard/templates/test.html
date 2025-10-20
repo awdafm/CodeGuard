@@ -1,0 +1,37 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyser</title>
+    <link href="{% static 'css\base.css' %}" rel="stylesheet">
+    <style>
+        .analyser{
+            
+            text-align: center;
+            text-decoration: none;
+        }
+        h1{
+            border-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <span class="logo">CodeGuard</span>
+     </div>
+     <div class="analyser">
+     <h1 >Enter a login function.</h1> <br>
+     <p>Function should contain sql query.</p>
+     <p style="color: red;">{{warning}}</p>
+    <form method="post" action="{% url 'predict' %}">
+        {% csrf_token %}
+        <textarea id="user_input" name="user_input" rows="20" cols="100" placeholder="Enter your input:"></textarea><br>
+        <button type="submit" id="start">Submit</button>
+       
+    </form> <br>
+    I am a <a href="{% url 'home'%}">Beginner<a>.
+    </div>    
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html"%}
+{% load static %}
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%block title%}Fixer{%endblock%}
+</head>
+{%block content%}
+<style>
+    footer{
+        position: relative !important;
+    }
+</style>
+<script>
+    // document,addEventListener('DOMContentLoaded',()=>{
+    //     const contBtn = document.getElementById('continue');
+    //     var level = getStoredLevel()
+    //     contBtn.addEventListener('click',function(){
+    //          if (level < 5){
+    //        setStoredLevel(5);
+    //      }
+    
+    //        var url ="{% url 'home' %}"
+    //      window.location.href = url;
+    
+    //  })
+    // //  const i = "{{prediction}}";
+    // //  if (i == 'Non-vulnerable'){
+
+    // //  }
+
+    // })
+</script>
+<body>
+    <h2>Login</h2>
+    <form action="{% url 'try' %}" method="post">
+        {% csrf_token %}
+        <p>{{fakeform.as_p}}</p>
+        <p style="color: red;">{{error}} </p>
+        <p>Please enter the rectified query here.</p>
+        <p>{{fixform.as_p}}</p>
+        <p>
+            <input type="submit" value="Log In">
+        </p>
+        
+    </form> <br>
+    <hr>
+    <!--resulting outcome-->
+    <h3>Result Page</h3> 
+    <!-- {% if prediction == 'Non-Vulnerable'%}
+    <p>Congratulations!! you fixed it !</p>
+    <button id="continue">Continue</button>
+    {%endif%} -->
+    {% if result %}
+    <p>{{ result }}</p>
+    {% endif %}
+    </form>
+</body>
+{%endblock%}
+</html>

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+
+{% block content %}
+<style>
+  .visible{
+    display: block;
+  }
+  .hidden{
+    display: none;
+  }
+  
+ 
+
+</style>
+   <h1>Dashboard</h1>
+   <p>Hello, {{request.user.username}}</p>
+   <p>Welcome to your page</p>
+   <p id="dpara">Start Your Journey</p>
+   <button id="start" >Start</button>
+   <button class="hidden" id="continue">Continue</button><br>
+
+   <!-- <script>
+    const startBtn = document.getElementById('start');
+    const contBtn = document.getElementById('continue');
+    contBtn.classList.add('hidden');
+    document.getElementById('start').addEventListener('click', function() {
+      
+      startBtn.classList.add('hidden');
+      contBtn.classList.remove('hidden');
+      contBtn.classList.add('visible');
+  // When the button is clicked, redirect to Page 2 with a query parameter
+  var url = "{% url 'home' %}?openDialog=true";
+      window.location.href = url;
+      
+
+    });
+
+  </script> -->
+  <script>
+  // Check if the state is saved in localStorage
+     var buttonState = localStorage.getItem('buttonState');
+     const startBtn = document.getElementById('start');
+     localStorage.setItem('buttonState', 'start');
+     if (buttonState === 'continue') {
+       startBtn.innerHTML = 'Continue';
+       startBtn.addEventListener('click', function() {
+       // When the button is clicked, redirect to Page 2 with a query parameter
+       var url = "{% url 'home' %}?openDialog=false";
+       window.location.href = url;
+
+       // Save the state of the button in localStorage
+       localStorage.setItem('buttonState', 'continue');
+     });
+
+       
+
+     }
+    else {
+     startBtn.addEventListener('click', function() {
+       // When the button is clicked, redirect to Page 2 with a query parameter
+       var url = "{% url 'home' %}?openDialog=true";
+       window.location.href = url;
+
+       // Save the state of the button in localStorage
+       localStorage.setItem('buttonState', 'continue');
+       setStoredLevel(1);
+     });
+    }
+   </script>
+  
+{%endblock%}
